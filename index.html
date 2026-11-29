@@ -3,232 +3,421 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ghazal Jafari Naeimi's academic and research portfolio">
-  <title>Ghazal Naeimi | Research</title>
+  <meta name="description" content="Ghazal Naeimi's research and project portfolio">
+  <title>Ghazal Jafari Naeimi</title>
 
   <style>
     :root {
-      --ink: #1e302b;
-      --muted: #5d6d66;
-      --green: #315c4b;
-      --cream: #f7f6f0;
-      --white: #ffffff;
-      --line: #dfe5dd;
-      --gold: #bd8b4a;
+      --paper: #f6f5f0;
+      --white: #fffefa;
+      --ink: #202923;
+      --muted: #65716a;
+      --green: #315b49;
+      --green-light: #e6ece5;
+      --gold: #b9874e;
+      --line: #dfe3da;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      background: var(--cream);
+      background:
+        radial-gradient(ellipse at 85% 12%, #e7ede5 0, transparent 34rem),
+        var(--paper);
       color: var(--ink);
       font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
-    a { color: var(--green); }
+    a { color: inherit; }
 
-    .wrap {
-      width: min(1040px, calc(100% - 40px));
+    .container {
+      width: min(1080px, calc(100% - 44px));
       margin: 0 auto;
     }
 
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 26px 0;
+      justify-content: space-between;
+      padding: 24px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .name {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
       color: var(--ink);
       font-weight: 700;
       text-decoration: none;
-      letter-spacing: .02em;
     }
 
-    nav { display: flex; gap: 22px; }
+    .monogram {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
 
     nav a {
       color: var(--muted);
-      font-size: .94rem;
+      font-size: 14px;
       text-decoration: none;
     }
 
-    nav a:hover, .button:hover { color: var(--gold); }
+    nav a:hover { color: var(--green); }
 
     .hero {
-      padding: 86px 0 74px;
-      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1.45fr .8fr;
+      align-items: center;
+      gap: 55px;
+      padding: 86px 0 76px;
     }
 
     .eyebrow {
+      margin: 0 0 12px;
       color: var(--green);
-      font-size: .78rem;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: .14em;
+      letter-spacing: .15em;
       text-transform: uppercase;
     }
 
-    h1 {
-      margin: 12px 0 16px;
+    h1, h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.7rem, 7vw, 5rem);
-      font-weight: 500;
-      letter-spacing: -.04em;
-      line-height: 1.08;
+      font-weight: 400;
+      letter-spacing: -.035em;
     }
 
-    .hero p {
-      max-width: 690px;
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(48px, 7vw, 78px);
+      line-height: 1.06;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 22px 0 0;
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
     }
 
     .button {
       display: inline-block;
-      margin-top: 15px;
       padding: 11px 17px;
       border: 1px solid var(--green);
       border-radius: 5px;
       color: var(--green);
+      font-size: 14px;
       font-weight: 700;
       text-decoration: none;
+      transition: background .2s, color .2s, transform .2s;
     }
 
-    section { padding: 38px 0; }
+    .button.primary {
+      background: var(--green);
+      color: white;
+    }
 
-    h2 {
-      margin: 0 0 14px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2rem;
-      font-weight: 500;
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--green);
+      color: white;
+    }
+
+    .focus-card {
+      padding: 27px;
+      border: 1px solid #d8e0d6;
+      border-radius: 12px;
+      background: rgba(255, 254, 250, .8);
+      box-shadow: 0 18px 48px rgba(36, 55, 43, .07);
+    }
+
+    .focus-card h2 {
+      margin: 0 0 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .focus-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    section.content-section {
+      padding: 52px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-label {
+      margin: 0 0 5px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h2.section-title {
+      margin: 0 0 15px;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.2;
     }
 
     .section-copy {
-      max-width: 720px;
+      max-width: 740px;
+      margin: 0;
       color: var(--muted);
     }
 
-    .cards {
+    .interest-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
       margin-top: 24px;
     }
 
-    .card {
-      padding: 24px;
+    .interest {
+      padding: 19px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: var(--white);
+      background: rgba(255, 254, 250, .65);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    .card h3 { margin: 0 0 8px; }
-    .card p { margin: 0 0 14px; color: var(--muted); }
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 22px;
+      margin-top: 24px;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 14px 38px rgba(36, 55, 43, .05);
+    }
 
-    .card a { font-weight: 700; }
+    .project-type {
+      margin: 0 0 7px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
 
-    .contact {
-      margin: 36px 0 64px;
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    .project-card p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .project-link {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .contact-box {
+      margin: 30px 0 65px;
       padding: 30px;
-      border-radius: 8px;
-      background: #e9eee7;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+    }
+
+    .contact-box .section-label { color: #d8c29f; }
+
+    .contact-box h2 {
+      margin: 0 0 8px;
+      font-size: 34px;
+    }
+
+    .contact-box p {
+      margin: 0;
+      color: #e6ece7;
+    }
+
+    .contact-box a {
+      color: white;
+      text-underline-offset: 4px;
     }
 
     footer {
-      padding: 22px 0 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 28px;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: .88rem;
+      font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header { align-items: flex-start; gap: 16px; flex-direction: column; }
-      nav { flex-wrap: wrap; gap: 14px; }
-      .hero { padding: 58px 0 44px; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 60px 0; }
+      .focus-card { max-width: 520px; }
+      .interest-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: min(100% - 30px, 1080px); }
+      header { align-items: flex-start; gap: 17px; flex-direction: column; }
+      nav { flex-wrap: wrap; gap: 15px; }
+      .hero-copy { font-size: 16px; }
+      footer { flex-direction: column; }
     }
   </style>
 </head>
 
 <body>
-  <div class="wrap">
+  <div class="container">
     <header>
-      <a class="name" href="#">Ghazal Jafari Naeimi</a>
+      <a class="brand" href="#">
+        <span class="monogram">GN</span>
+        <span>Ghazal Jafari Naeimi</span>
+      </a>
+
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#interests">Research interests</a>
-        <a href="#projects">Project</a>
+        <a href="#interests">Interests</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main>
       <section class="hero">
-        <div class="eyebrow">Electrical and Computer Engineering</div>
-        <h1>Ghazal Naeimi</h1>
-        <p>
-          Master's student at Rice University interested in Efficient AI Systems, computer architecture,
-          hardware/software co-design, and computing systems for intelligent
-          workloads.
-        </p>
-        <a class="button" href="#projects">Explore my project</a>
+        <div>
+          <p class="eyebrow">Rice University · Electrical and Computer Engineering</p>
+          <h1>Researching how computing systems are built.</h1>
+          <p class="hero-copy">
+            I’m an Master's student interested in Efficient AI Systems, computer architecture, and
+            hardware/software co-design.
+          </p>
+
+          <div class="buttons">
+            <a class="button primary" href="#projects">View my project</a>
+            <a class="button" href="https://github.com/GhazalNaeimi">
+              GitHub profile
+            </a>
+          </div>
+        </div>
+
+        <aside class="focus-card" aria-label="Research interests">
+          <h2>Areas I’m exploring</h2>
+          <div class="focus-item"><span class="dot"></span>Computer architecture</div>
+          <div class="focus-item"><span class="dot"></span>Hardware/software co-design</div>
+          <div class="focus-item"><span class="dot"></span>Intelligent computing systems</div>
+        </aside>
       </section>
 
-      <section id="about">
-        <div class="eyebrow">About</div>
-        <h2>Building across hardware and software</h2>
+      <section class="content-section" id="about">
+        <p class="section-label">About</p>
+        <h2 class="section-title">A systems perspective</h2>
         <p class="section-copy">
           I am an Electrical and Computer Engineering graduate student at Rice
-          University. I am interested in how software, algorithms, and computer
-          architecture can be designed together to support emerging workloads.
-          My projects have helped me explore systems research through
-          simulation, hardware/software integration, and machine learning.
+          University. I’m interested in how algorithms, software, and
+          architecture can be designed together to support new computing
+          workloads. Through research and projects, I enjoy learning how
+          system-level ideas become working implementations.
         </p>
       </section>
 
-      <section id="interests">
-        <div class="eyebrow">Research interests</div>
-        <h2>Questions I want to explore</h2>
-        <p class="section-copy">
-
-
-          
-        </p>
+      <section class="content-section" id="interests">
+        <p class="section-label">Research interests</p>
+        <h2 class="section-title">Questions that motivate me</h2>
+        <div class="interest-grid">
+          <div class="interest">Computer architecture</div>
+          <div class="interest">Hardware/software co-design</div>
+          <div class="interest">Efficient intelligent systems</div>
+        </div>
       </section>
 
-      <section id="projects">
-        <div class="eyebrow">Selected work</div>
-        <h2>Project</h2>
-        <div class="cards">
-          <article class="card">
+      <section class="content-section" id="projects">
+        <p class="section-label">Selected work</p>
+        <h2 class="section-title">A project in progress</h2>
+
+        <article class="project-card">
+          <div>
+            <p class="project-type">Instruction-set simulation · RISC-V</p>
             <h3>RV32I Simulator with MPACT-Sim</h3>
             <p>
               Extended the MPACT-Sim codelab with instruction definitions,
               binary decoding, and instruction semantics. Built the simulator
               and ran the supplied sample program.
             </p>
-            <a href="https://github.com/GhazalNaeimi/mpact-sim-codelabs">
-              View the code on GitHub
-            </a>
-          </article>
-        </div>
+          </div>
+          <a class="project-link"
+             href="https://github.com/GhazalNaeimi/mpact-sim-codelabs">
+            View code →
+          </a>
+        </article>
       </section>
 
-      <section id="contact" class="contact">
-        <div class="eyebrow">Contact</div>
-        <h2>Get in touch</h2>
+      <section class="contact-box" id="contact">
+        <p class="section-label">Contact</p>
+        <h2>Let’s connect</h2>
         <p>
-          You can find my public projects and GitHub profile here:
-          <a href="https://github.com/GhazalNaeimi">GhazalNaeimi on GitHub</a>.
+          Visit my <a href="https://github.com/GhazalNaeimi">GitHub profile</a>
+          to see my public projects.
         </p>
       </section>
     </main>
 
     <footer>
-      © 2026 Ghazal Jafari Naeimi
+      <span>© 2026 Ghazal Jafari Naeimi</span>
+      <span>Built with GitHub Pages</span>
     </footer>
   </div>
 </body>
